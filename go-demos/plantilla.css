@@ -1,0 +1,409 @@
+/* ==UserStyle==
+@name         Go Demos - Tema oscuro
+@namespace    local.stylus.go-demos
+@version      2.0.0
+@description  Tema oscuro para app.go-demos.com (la plataforma) y go-demos.com (la landing), que no traen uno. Archivo generado por generar-reglas.py a partir de plantilla.css: no editar a mano, editar la plantilla y regenerar.
+@author       Jean Paul
+@license      MIT
+==/UserStyle== */
+
+/* ===== App (app.go-demos.com) ===== */
+@-moz-document url-prefix("https://app.go-demos.com/")
+{
+    /*
+     * 1. Variables de diseño. `html:root` sube la especificidad para ganarle a `:root` del sitio.
+     *    Las variables que el sitio usa como var(--x, valor-claro) sin declararlas se definen aquí
+     *    para reemplazar su valor claro de respaldo.
+     */
+    html:root {
+        color-scheme: dark;
+
+        /* Fondo de página (el body usa un degradado con estas tres variables) */
+        --color-page-bg-start: #14121c;
+        --color-page-bg-mid: #181520;
+        --color-page-bg-end: #1c1822;
+        --login-bg-gradient: linear-gradient(180deg, #14121c, #181520 50%, #1c1822);
+        --background_landing: linear-gradient(180deg, #14121c 0%, #181520 50%, #1c1822 100%);
+        --background-login: linear-gradient(180deg, #14121c, #181520 50%, #1c1822);
+        --backgroud_record: linear-gradient(133deg, #2b2f5e 0%, #3a2a5e 50%, #5e4a1c 100%);
+
+        /* Superficies */
+        --color-content-bg: #1f1c29;
+        --login-form-bg: #1f1c29;
+        --login-input-bg: #2b2838;
+        --hover-color: #2a2736;
+        --background_card: #1f1c29;
+        --background_button_menu: #1f1c29;
+        --Conditional-pop-over: #26232f;
+
+        /* Texto */
+        --color-text-primary: rgba(255, 255, 255, 0.88);
+        --color-text-title: rgba(255, 255, 255, 0.92);
+        --color-text-secondary: rgba(255, 255, 255, 0.55);
+        --login-text: #e8e6f0;
+        --login-text-secondary: #b4b1c2;
+        --login-text-muted: #8f8c9e;
+        --login-text-placeholder: #6f6c7e;
+        --character-primary-85: rgba(255, 255, 255, 0.88);
+        --character-primary-95: rgba(255, 255, 255, 0.95);
+        --character-title-85: rgba(255, 255, 255, 0.88);
+        --character-title-95: rgba(255, 255, 255, 0.95);
+        --character-secondary-65: rgba(255, 255, 255, 0.65);
+        --character-secondary-45: rgba(255, 255, 255, 0.5);
+        --character-disabled-placeholder-25: rgba(255, 255, 255, 0.3);
+
+        /* Neutros y bordes */
+        --color-neutral-1: #1f1c29;
+        --color-neutral-4: #2a2736;
+        --color-neutral-5: #3d3a4c;
+        --color-neutral-6: #a9a6b8;
+        --color-neutral-7: #8e8b9d;
+        --color-neutral-10: #e8e6f0;
+        --login-border: #3d3a4c;
+        --scrollbar-color: #4a4659;
+        --Conditional-divider: rgba(255, 255, 255, 0.1);
+        --Neutral-1: #1f1c29;
+        --Neutral-3: #2a2736;
+        --Neutral-4: #2a2736;
+        --Neutral-5: #3d3a4c;
+        --Neutral-6: #a9a6b8;
+        --Neutral-7: #8e8b9d;
+
+        /* Primario: se oscurecen los tonos pálidos que eran fondos suaves (--Primary-10 se deja igual: es fondo en varios títulos) */
+        --color-primary-1: #2a2140;
+        --color-primary-2: #3a2c5e;
+        --color-primary-3: #5a3fa0;
+        --primary-1: #241d38;
+        --Primary-1: #2a2140;
+        --Primary-2: #3a2c5e;
+        --Primary-3: #5a3fa0;
+        --color-secondary-2: #1f3a31;
+        --Secondary-2: #1f3a31;
+        --Dust-Red-1: #3a1f26;
+
+        /* Escala gris de Tailwind (texto y degradados) */
+        --color-gray-50: #1c1a25;
+        --color-gray-100: #232030;
+        --color-gray-200: #33303f;
+        --color-gray-500: #a9a6b8;
+        --color-gray-600: #bfbccb;
+        --color-gray-700: #d3d1dd;
+        --color-gray-800: #e8e6f0;
+    }
+
+    html,
+    body {
+        background-color: #14121c;
+        color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* 2. Utilidades de Tailwind que apuntan a blanco puro */
+    .bg-white,
+    .bg-\[\#FAF4F4\],
+    .bg-\[\#faf4f4\],
+    .bg-\[\#F5F5F5\],
+    .hover\:bg-\[\#FAF4F4\]:hover {
+        background-color: #1f1c29 !important;
+    }
+
+    /*
+     * 3. Reglas generadas desde el CSS del sitio: cada fondo claro, borde claro y texto oscuro tiene aquí su
+     *    equivalente oscuro. Sin !important, para que los estados del sitio (activo, hover...) sigan ganando.
+     */
+    /*__GENERADO__*/
+
+    /* 4. Ajustes manuales que van después de lo generado */
+
+    /* Cabecera: fondo oscuro y logotipo (letras oscuras) invertido conservando el tono rosa/morado */
+    [class*="DashboardHeader_header"] {
+        background: #14121c !important;
+    }
+    img[class*="DashboardHeader_logo"],
+    img[class*="Sidebar_logo"] {
+        filter: invert(1) hue-rotate(180deg);
+    }
+
+    /* Barra lateral con el mismo degradado oscuro del resto de la página */
+    [class*="Sidebar_sidebar"] {
+        background: linear-gradient(180deg, #14121c, #181520 50%, #1c1822);
+    }
+
+    /* Iconos de la barra lateral: son SVG negros, se invierten salvo el ítem activo (que ya trae su filtro morado) */
+    [class*="Sidebar_menuItem"]:not([class*="Active"]) [class*="Sidebar_menuIcon"],
+    [class*="Sidebar_hamburgerIcon"] {
+        filter: invert(1);
+    }
+    [class*="Sidebar_menuItemActive"],
+    [class*="Sidebar_menuItemActive"]:hover {
+        color: #d9c6ff !important;
+    }
+    [class*="Sidebar_menuItemDisabled"] {
+        color: #8a8799 !important;
+    }
+    [class*="Sidebar_menuItemDisabled"] [class*="Sidebar_menuIcon"] {
+        opacity: 0.6;
+    }
+
+    /* Avatar vacío, descripción vacía y pistas de progreso (color en línea o sin regla propia) */
+    [class*="ProfileCard_avatarPlaceholder"],
+    [class*="EditProfilePanel_avatarPlaceholder"],
+    [class*="ProfileCard_bioPlaceholder"],
+    [class*="DemoItem_progressTrack"] {
+        background: #2a2736 !important;
+        color: #a9a6b8 !important;
+    }
+    [style*="#f0f0f0" i],
+    [style*="#f5f5f5" i],
+    [style*="#eee" i],
+    [style*="#e8e8e8" i],
+    [style*="#e5e7eb" i],
+    [style*="rgb(240, 240, 240)"],
+    [style*="rgb(245, 245, 245)"] {
+        background-color: #2a2736 !important;
+    }
+    :is(circle, path, rect)[stroke="#f0f0f0" i],
+    :is(circle, path, rect)[stroke="#eee" i],
+    :is(circle, path, rect)[stroke="#e8e8e8" i],
+    :is(circle, path, rect)[stroke="#f5f5f5" i],
+    :is(circle, path, rect)[stroke="#e5e5e5" i] {
+        stroke: #2f2b3b !important;
+    }
+    :is(circle, path, rect)[fill="#f0f0f0" i],
+    :is(circle, path, rect)[fill="#eee" i],
+    :is(circle, path, rect)[fill="#e8e8e8" i],
+    :is(circle, path, rect)[fill="#f5f5f5" i] {
+        fill: #2f2b3b !important;
+    }
+
+    /*
+     * Colores escritos en línea por React (atributo style, p. ej. tarjetas de planes de Suscripciones).
+     * El navegador los serializa como `rgba(0, 0, 0, 0.85)`; se busca al inicio del atributo o tras un espacio
+     * para no confundir `color:` con `background-color:`.
+     */
+    :is(
+        [style^="color: rgba(0, 0, 0, 0.85)"],
+        [style*=" color: rgba(0, 0, 0, 0.85)"],
+        [style^="color: rgba(0, 0, 0, 0.95)"],
+        [style*=" color: rgba(0, 0, 0, 0.95)"],
+        [style^="color: rgb(0, 0, 0)"],
+        [style*=" color: rgb(0, 0, 0)"],
+        [style^="color: rgb(51, 51, 51)"],
+        [style*=" color: rgb(51, 51, 51)"],
+        [style^="color: rgb(31, 41, 55)"],
+        [style*=" color: rgb(31, 41, 55)"],
+        [style^="color: rgb(55, 65, 81)"],
+        [style*=" color: rgb(55, 65, 81)"]
+    ) {
+        color: rgba(255, 255, 255, 0.9) !important;
+    }
+    :is(
+        [style^="color: rgba(0, 0, 0, 0.65)"],
+        [style*=" color: rgba(0, 0, 0, 0.65)"],
+        [style^="color: rgba(0, 0, 0, 0.6)"],
+        [style*=" color: rgba(0, 0, 0, 0.6)"],
+        [style^="color: rgb(102, 102, 102)"],
+        [style*=" color: rgb(102, 102, 102)"],
+        [style^="color: rgb(107, 114, 128)"],
+        [style*=" color: rgb(107, 114, 128)"]
+    ) {
+        color: rgba(255, 255, 255, 0.7) !important;
+    }
+    :is(
+        [style^="color: rgba(0, 0, 0, 0.45)"],
+        [style*=" color: rgba(0, 0, 0, 0.45)"],
+        [style^="color: rgba(0, 0, 0, 0.25)"],
+        [style*=" color: rgba(0, 0, 0, 0.25)"],
+        [style^="color: rgb(153, 153, 153)"],
+        [style*=" color: rgb(153, 153, 153)"]
+    ) {
+        color: rgba(255, 255, 255, 0.5) !important;
+    }
+    :is(
+        [style*="background: rgb(255, 255, 255)"],
+        [style*="background-color: rgb(255, 255, 255)"],
+        [style*="background: rgb(250, 244, 244)"],
+        [style*="background-color: rgb(250, 244, 244)"]
+    ) {
+        background: #1f1c29 !important;
+    }
+    :is(
+        [style*="background: rgb(245, 245, 245)"],
+        [style*="background-color: rgb(245, 245, 245)"],
+        [style*="background: rgb(240, 240, 240)"],
+        [style*="background-color: rgb(240, 240, 240)"]
+    ) {
+        background: #2a2736 !important;
+    }
+    :is([style*="border: 1px solid rgb(217, 217, 217)"], [style*="border: 1px solid rgb(232, 232, 232)"]) {
+        border-color: #3d3a4c !important;
+    }
+
+    /* Campos de formulario (sin tocar casillas, radios, rangos ni selectores de archivo o color) */
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),
+    select,
+    textarea {
+        background-color: #2b2838;
+        color: #e8e6f0;
+        border-color: #3d3a4c;
+    }
+    input::placeholder,
+    textarea::placeholder {
+        color: #6f6c7e;
+    }
+    /* Evita el fondo celeste/blanco del autocompletado de Chrome */
+    input:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0 100px #2b2838 inset !important;
+        -webkit-text-fill-color: #e8e6f0 !important;
+    }
+
+    /* Barras de desplazamiento */
+    * {
+        scrollbar-color: #4a4659 #1a1722;
+    }
+}
+
+/* ===== Landing (go-demos.com) ===== */
+@-moz-document url-prefix("https://go-demos.com/"), url-prefix("https://www.go-demos.com/")
+{
+    /* Variables semánticas de la landing: cambiarlas oscurece casi todo el sitio */
+    html:root {
+        color-scheme: dark;
+        --ink: #0f0b1a; /* fondos de secciones oscuras, pie de página y banner: se hunde un poco más que la página */
+        --paper: #14121c; /* fondo de página */
+        --card: #1f1c29; /* tarjetas */
+        --text: #ebe8f4;
+        --text-soft: #b4abc9;
+        --line: #3a3350;
+        --violet-light: #2e2150; /* fondos suaves lila */
+        --teal: #62c9a6;
+        --teal-bg: #1d3a31;
+        --go-content-bg: #1f1c29;
+        --go-bg-start: #1a1726;
+        --go-bg-mid: #1c1829;
+        --go-bg-end: #1f1a2c;
+
+        /* Variables propias de la página /gocasting/ (la landing principal usa las de arriba) */
+        --clr-bg: #14121c; /* fondo de página (antes lila casi blanco) */
+        --clr-text: #ebe8f4;
+        --clr-muted: #b4abc9;
+        --clr-light: rgba(255, 255, 255, 0.08);
+        --clr-border: rgba(140, 93, 255, 0.28);
+        --shadow-card: 0 8px 40px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Reglas generadas desde el CSS publicado de la landing (colores claros/oscuros escritos a mano) */
+    /*__GENERADO_LANDING__*/
+
+    /* Ajustes manuales (después de lo generado) */
+    .nav[data-astro-cid-dmqpwcec] {
+        background: rgba(20, 18, 28, 0.9);
+    }
+    .join-cta-card,
+    .alz-box {
+        background: var(--card);
+        box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
+    }
+    .alz-logos-fade-left {
+        background: linear-gradient(90deg, var(--card), transparent);
+    }
+    .alz-logos-fade-right {
+        background: linear-gradient(270deg, var(--card), transparent);
+    }
+    .client-logos-fade-left {
+        background: linear-gradient(90deg, var(--paper), transparent);
+    }
+    .client-logos-fade-right {
+        background: linear-gradient(270deg, var(--paper), transparent);
+    }
+    .pt-title {
+        color: var(--text);
+    }
+    .pt-whatis,
+    .pt-stats {
+        background: #1d3a31;
+    }
+    .card-overlay-webinar {
+        background: rgba(31, 28, 41, 0.72);
+        color: #ebe8f4;
+    }
+    .gallery-arrow {
+        background: rgba(31, 28, 41, 0.85);
+    }
+    .gallery-arrow:hover {
+        background: #2a2736;
+    }
+    .btn-white {
+        background: #ebe8f4;
+    }
+
+    /*
+     * Planes: el plan destacado usa un degradado pastel (lila, rosa, durazno) pensado para texto oscuro.
+     * Se reemplaza por uno profundo violeta-magenta y se ajusta el contraste de sus elementos.
+     * Los selectores repiten el atributo data-astro-cid de la página para igualar la especificidad.
+     */
+    .pl-card[data-astro-cid-sd3efst6].is-featured {
+        background: linear-gradient(150deg, #5b2ab8 0%, #8a2fa6 55%, #b83a7a 100%);
+        border-color: rgba(255, 255, 255, 0.18);
+        box-shadow:
+            0 24px 60px -20px rgba(184, 58, 122, 0.55),
+            0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+    }
+    .pl-card[data-astro-cid-sd3efst6].is-featured .pl-price-period,
+    .pl-card[data-astro-cid-sd3efst6].is-featured .pl-price-unit,
+    .pl-card[data-astro-cid-sd3efst6].is-featured .pl-period-label {
+        color: rgba(255, 255, 255, 0.75);
+    }
+    .pl-card[data-astro-cid-sd3efst6].is-featured .pl-savings {
+        color: #ffe3f3;
+    }
+    .pl-card[data-astro-cid-sd3efst6].is-featured .pl-features,
+    .pl-card[data-astro-cid-sd3efst6].is-featured .pl-features li {
+        color: #fff;
+    }
+    /* Botón y marcas de verificación en blanco para destacar sobre el degradado */
+    .pl-card[data-astro-cid-sd3efst6].is-featured .btn {
+        background: #fff;
+        color: #4a1f99;
+        box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+    }
+    .pl-card[data-astro-cid-sd3efst6].is-featured .pl-check {
+        background: #fff;
+        color: #5b2ab8;
+    }
+
+    /*
+     * /gocasting/: el fondo de toda la página es un body:before fijo con base lila (#efe8fa) y tres brillos
+     * translúcidos. Se conservan los brillos (rosa, violeta) sobre una base oscura. El generador no toca
+     * pseudoelementos, por eso va a mano.
+     */
+    body:before {
+        background:
+            radial-gradient(ellipse 80% 60% at 15% 20%, rgba(232, 54, 122, 0.14) 0%, transparent 60%),
+            radial-gradient(ellipse 60% 50% at 85% 70%, rgba(123, 63, 228, 0.18) 0%, transparent 60%),
+            radial-gradient(ellipse 40% 40% at 50% 50%, rgba(140, 93, 255, 0.07) 0%, transparent 70%), #14121c;
+    }
+    .hero-fade-bottom {
+        background: linear-gradient(to bottom, transparent, #14121c);
+    }
+    /* Títulos de sección de /gocasting/: texto casi blanco y violeta más claro para el énfasis */
+    .flow-header[data-astro-cid-vscavqvo] h2[data-astro-cid-vscavqvo],
+    .srv-title[data-astro-cid-zjzniipl] {
+        color: #f0eef7;
+    }
+    .srv-title[data-astro-cid-zjzniipl] em[data-astro-cid-zjzniipl] {
+        color: #a98bff;
+    }
+    .btn-outline {
+        background: rgba(255, 255, 255, 0.06);
+        color: #c9b3ff;
+        border-color: rgba(201, 179, 255, 0.4);
+    }
+    .btn-outline:hover {
+        background: rgba(140, 93, 255, 0.22);
+    }
+
+    /* El logotipo de la barra superior trae letras oscuras: se invierte conservando el rosa y el morado */
+    .nav .logo-img {
+        filter: invert(1) hue-rotate(180deg);
+    }
+}

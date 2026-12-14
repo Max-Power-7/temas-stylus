@@ -1,0 +1,350 @@
+/*
+     * 1. Variables del tema. El sitio no las conoce; `html:root` sube la especificidad para superar a `:root` de Google.
+     */
+html:root {
+    color-scheme: dark;
+    --gd-fondo: #13161c; /* fondo general, márgenes y área de trabajo */
+    --gd-superficie: #1a1e26; /* barras, paneles y cuadros de diálogo */
+    --gd-superficie-2: #222732; /* campos, menús desplegables y botones */
+    --gd-hoja: #1c2029; /* hoja del documento y fondo de la cuadrícula */
+    --gd-borde: #343a47;
+    --gd-texto: #e4e8ef;
+    --gd-texto-suave: #9aa3b2;
+    --gd-acento: #7fc8f0; /* celeste: elemento activo y botón principal */
+    --gd-acento-fondo: rgba(127, 200, 240, 0.16);
+    --gd-sombra: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+/* 2. Base de la página */
+html,
+body {
+    background-color: var(--gd-fondo) !important;
+    color: var(--gd-texto);
+}
+
+/*
+     * 3. Cabecera: título, menús, barra de herramientas y barra de fórmulas (Docs y Sheets).
+     *    Google escribe estilos en línea en varios de estos bloques, por eso se usa !important.
+     */
+#docs-chrome,
+#docs-header,
+#docs-titlebar-container,
+.docs-titlebar-container,
+.docs-titlebar,
+#docs-menubar,
+#docs-toolbar-wrapper,
+.docs-toolbar-wrapper,
+#docs-toolbar,
+#t-formula-bar-input-container,
+#docs-formula-bar {
+    background-color: var(--gd-superficie) !important;
+    color: var(--gd-texto) !important;
+    border-color: var(--gd-borde) !important;
+}
+.menu-button,
+.menu-button-caption,
+.docs-title-input,
+.docs-title-input-label-inner,
+.goog-toolbar-button,
+.goog-toolbar-combo-button,
+.goog-toolbar-menu-button {
+    color: var(--gd-texto) !important;
+}
+.menu-button:hover,
+.menu-button-open,
+.goog-toolbar-button-hover,
+.goog-toolbar-combo-button-hover,
+.goog-toolbar-menu-button-hover {
+    background-color: var(--gd-superficie-2) !important;
+}
+.goog-toolbar-button-checked,
+.goog-toolbar-button-checked:hover {
+    background-color: var(--gd-acento-fondo) !important;
+}
+
+/*
+     * 4. Área de edición. En Documentos la hoja (`.kix-page-paper`) es un bloque del DOM con fondo blanco;
+     *    el texto y los dibujos se pintan en canvas, por eso se invierten solo esos canvas (ver punto 5).
+     */
+#docs-editor-container,
+.docs-editor-container,
+.kix-appview-editor,
+.kix-appview-editor-container,
+.grid-container {
+    background-color: var(--gd-fondo) !important;
+}
+.kix-page-paper {
+    background-color: var(--gd-hoja) !important;
+    box-shadow: var(--gd-sombra) !important;
+}
+
+/*
+     * 5. Contenido pintado en canvas. Invertir el canvas (y volver a girar el tono) convierte el blanco en gris
+     *    oscuro y el negro en claro, conservando los colores del texto. Se aplica solo a estos elementos, no a
+     *    toda la página, para no forzar un recálculo de todo el documento al desplazarse.
+     *    Efecto secundario conocido: las imágenes insertadas también se invierten.
+     */
+.kix-canvas-tile-content,
+.grid-container canvas {
+    filter: invert(0.88) hue-rotate(180deg);
+}
+
+/* 6. Pestañas de hojas y barra inferior de Sheets */
+#docs-sheet-tab-bar,
+.docs-sheet-tab-bar,
+#docs-bottombar,
+.docs-bottombar {
+    background-color: var(--gd-superficie) !important;
+    border-color: var(--gd-borde) !important;
+}
+.docs-sheet-tab,
+.docs-sheet-tab-name {
+    background-color: var(--gd-superficie) !important;
+    color: var(--gd-texto-suave) !important;
+}
+.docs-sheet-active-tab,
+.docs-sheet-active-tab .docs-sheet-tab-name {
+    background-color: var(--gd-hoja) !important;
+    color: var(--gd-texto) !important;
+    border-top: 2px solid var(--gd-acento) !important;
+}
+
+/*
+     * 7. Menús desplegables, menús contextuales y globos de ayuda (componentes Closure de Google).
+     */
+.goog-menu,
+.goog-menu-vertical,
+.goog-tooltip {
+    background-color: var(--gd-superficie-2) !important;
+    border-color: var(--gd-borde) !important;
+    color: var(--gd-texto) !important;
+    box-shadow: var(--gd-sombra) !important;
+}
+.goog-menuitem,
+.goog-menuitem-content,
+.goog-option,
+.goog-option-selected {
+    color: var(--gd-texto) !important;
+}
+.goog-menuitem-highlight,
+.goog-menuitem-highlight .goog-menuitem-content,
+.goog-menuitem-hover,
+.goog-option-hover {
+    background-color: var(--gd-acento-fondo) !important;
+}
+.goog-menuitem-disabled,
+.goog-menuitem-disabled .goog-menuitem-content,
+.goog-menuitem-accel,
+.goog-menuitem-mnemonic-separator {
+    color: var(--gd-texto-suave) !important;
+}
+.goog-menuseparator {
+    border-top-color: var(--gd-borde) !important;
+}
+
+/* 8. Cuadros de diálogo (compartir, insertar, configuración, buscar y reemplazar) */
+.modal-dialog {
+    background-color: var(--gd-superficie) !important;
+    border: 1px solid var(--gd-borde) !important;
+    box-shadow: var(--gd-sombra) !important;
+    color: var(--gd-texto) !important;
+}
+.modal-dialog-title,
+.modal-dialog-title-text,
+.modal-dialog-title-close,
+.modal-dialog-content,
+.modal-dialog-buttons,
+.modal-dialog-line {
+    background-color: transparent !important;
+    color: var(--gd-texto) !important;
+    border-color: var(--gd-borde) !important;
+}
+.modal-dialog-buttons {
+    background-color: var(--gd-superficie) !important;
+}
+
+/* Botones de los cuadros de diálogo: el principal usa el celeste con texto oscuro */
+.goog-button,
+.goog-buttonset-default,
+.jfk-button {
+    background-color: var(--gd-superficie-2) !important;
+    border-color: var(--gd-borde) !important;
+    color: var(--gd-texto) !important;
+}
+.goog-buttonset-action,
+.jfk-button-action {
+    background-color: var(--gd-acento) !important;
+    border-color: var(--gd-acento) !important;
+    color: var(--gd-fondo) !important;
+}
+
+/* 9. Campos de texto (diálogos, búsqueda, celda activa, barra de fórmulas, título del documento) */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),
+textarea,
+.cell-input,
+.docs-title-input {
+    background-color: var(--gd-superficie-2) !important;
+    border-color: var(--gd-borde) !important;
+    color: var(--gd-texto) !important;
+    caret-color: var(--gd-texto);
+}
+input::placeholder,
+textarea::placeholder {
+    color: var(--gd-texto-suave);
+}
+
+/*
+     * 10. Iconos de barras y menús. Son imágenes o sprites en negro: se invierten para verse en claro.
+     */
+.goog-toolbar-button-icon,
+.docs-icon {
+    filter: invert(0.88) hue-rotate(180deg);
+}
+
+/* 11. Barras de desplazamiento */
+* {
+    scrollbar-color: #3d4453 var(--gd-fondo);
+}
+
+/*
+ * 11. Variables Material 3 de Google.
+ *     Docs, Sheets, Slides y Drive escriben sus colores como var(--gm3-sys-color-…, #claro) sin definir
+ *     las variables, así que el navegador usa el color claro de respaldo. Definirlas aquí oscurece de una vez
+ *     la cabecera, la barra de herramientas, los botones de Gemini, los chips, la barra inferior y más.
+ *     Las variables *-rgb se usan como rgba(var(--x-rgb), .08), por eso van sin "rgb()".
+ */
+html:root {
+    --gm3-sys-color-background: var(--gd-fondo);
+    --gm3-sys-color-on-background: var(--gd-texto);
+
+    --gm3-sys-color-surface: var(--gd-superficie);
+    --gm3-sys-color-surface-rgb: 26, 30, 38;
+    --gm3-sys-color-surface-dim: var(--gd-fondo);
+    --gm3-sys-color-surface-bright: #2a303c;
+    --gm3-sys-color-surface-container-lowest: var(--gd-fondo);
+    --gm3-sys-color-surface-container-low: var(--gd-superficie);
+    --gm3-sys-color-surface-container: #1e232c;
+    --gm3-sys-color-surface-container-high: var(--gd-superficie-2);
+    --gm3-sys-color-surface-container-highest: #2a303c;
+    --gm3-sys-color-surface-variant: #2a303c;
+    --gm3-sys-color-surface-tint: var(--gd-acento);
+
+    --gm3-sys-color-on-surface: var(--gd-texto);
+    --gm3-sys-color-on-surface-rgb: 228, 232, 239;
+    --gm3-sys-color-on-surface-variant: var(--gd-texto-suave);
+    --gm3-sys-color-on-surface-variant-rgb: 154, 163, 178;
+    --gm3-sys-color-outline: #5a6272;
+    --gm3-sys-color-outline-variant: var(--gd-borde);
+
+    --gm3-sys-color-primary: var(--gd-acento);
+    --gm3-sys-color-primary-rgb: 127, 200, 240;
+    --gm3-sys-color-on-primary: #0b2a3a;
+    --gm3-sys-color-on-primary-rgb: 11, 42, 58;
+    --gm3-sys-color-primary-container: #1d4a63;
+    --gm3-sys-color-on-primary-container: #cdeafb;
+    --gm3-sys-color-on-primary-container-rgb: 205, 234, 251;
+    --gm3-sys-color-primary-fixed: #cdeafb;
+    --gm3-sys-color-primary-fixed-dim: var(--gd-acento);
+    --gm3-sys-color-on-primary-fixed: #001e2e;
+    --gm3-sys-color-on-primary-fixed-variant: #1d4a63;
+
+    --gm3-sys-color-secondary: #a9c7dd;
+    --gm3-sys-color-on-secondary: #13202b;
+    --gm3-sys-color-secondary-container: #2b3a48;
+    --gm3-sys-color-on-secondary-container: #d3e4f2;
+    --gm3-sys-color-on-secondary-container-rgb: 211, 228, 242;
+    --gm3-sys-color-secondary-fixed: #d3e4f2;
+    --gm3-sys-color-secondary-fixed-dim: #a9c7dd;
+    --gm3-sys-color-on-secondary-fixed: #0e1d29;
+    --gm3-sys-color-on-secondary-fixed-variant: #2b3a48;
+
+    --gm3-sys-color-tertiary: #b9b4f0;
+    --gm3-sys-color-tertiary-rgb: 185, 180, 240;
+    --gm3-sys-color-on-tertiary: #241f55;
+    --gm3-sys-color-tertiary-container: #3a3766;
+    --gm3-sys-color-tertiary-container-rgb: 58, 55, 102;
+    --gm3-sys-color-on-tertiary-container: #e2dfff;
+    --gm3-sys-color-tertiary-fixed: #e2dfff;
+    --gm3-sys-color-tertiary-fixed-dim: #b9b4f0;
+    --gm3-sys-color-on-tertiary-fixed: #1a1645;
+    --gm3-sys-color-on-tertiary-fixed-variant: #3a3766;
+
+    --gm3-sys-color-error: #ffb4ab;
+    --gm3-sys-color-on-error: #690005;
+    --gm3-sys-color-error-container: #93000a;
+    --gm3-sys-color-on-error-container: #ffdad6;
+
+    --gm3-sys-color-inverse-surface: var(--gd-texto);
+    --gm3-sys-color-inverse-on-surface: var(--gd-superficie);
+    --gm3-sys-color-inverse-primary: #0b57d0;
+    --gm3-sys-color-inverse-primary-rgb: 11, 87, 208;
+
+    --gm3-sys-color-scrim: #000;
+    --gm3-sys-color-scrim-rgb: 0, 0, 0;
+    --gm3-sys-color-shadow: #000;
+    --gm3-sys-color-shadow-rgb: 0, 0, 0;
+}
+
+/* 12. Restos claros de Sheets: barra de fórmulas, cuadro de nombre y franjas detrás de las barras de desplazamiento */
+#formula-bar-container,
+#formula-bar-name-box-wrapper,
+#formula-bar,
+.waffle-name-box-container,
+.name-box-dropdown,
+#docs-editor,
+.grid-bottom-bar {
+    background-color: var(--gd-superficie) !important;
+}
+.grid-shim-bottom,
+.grid-shim-end-ltr,
+.grid-shim-end-rtl,
+.row-headers-background,
+.column-headers-background {
+    background-color: var(--gd-hoja) !important;
+    border-color: var(--gd-borde) !important;
+}
+
+/*
+ * 14. Cabecera: la barra de menús debe ser transparente; con fondo opaco tapa la mitad inferior de la
+ *     insignia .XLSX / .DOCX que está justo encima. El contenedor ya pone el fondo oscuro.
+ */
+#docs-menubar {
+    background-color: transparent !important;
+}
+#docs-titlebar,
+.docs-title-outer {
+    position: relative;
+    z-index: 1;
+}
+
+/*
+ * 15. Botón Compartir: ambas mitades en celeste y el icono en oscuro.
+ *     El icono es una máscara pintada con background-color, por eso se cambia el fondo y no el color.
+ */
+#docs-titlebar-share-client-button .jfk-button-action,
+#docs-titlebar-share-client-button .scb-quick-actions-menu-button {
+    background-color: var(--gd-acento) !important;
+    border-color: var(--gd-acento) !important;
+    color: var(--gd-fondo) !important;
+}
+#docs-titlebar-share-client-button .scb-quick-actions-menu-button {
+    border-left: 1px solid rgba(19, 22, 28, 0.35) !important;
+}
+#docs-titlebar-share-client-button .scb-button-icon {
+    background-color: var(--gd-fondo) !important;
+}
+#docs-titlebar-share-client-button .goog-flat-menu-button-dropdown {
+    color: var(--gd-fondo) !important;
+    border-top-color: var(--gd-fondo) !important;
+}
+#docs-titlebar-share-client-button .jfk-button-action:hover,
+#docs-titlebar-share-client-button .scb-quick-actions-menu-button:hover {
+    background-color: #9dd6f5 !important;
+}
+
+/* 13. Barras de desplazamiento propias de Docs y Sheets */
+.native-scrollbar,
+.kix-appview-editor,
+.docs-sidebar-panel {
+    scrollbar-color: var(--gd-borde) transparent;
+}
